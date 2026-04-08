@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartBank | Intelligent Fintech Solution</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+  <!-- Auth Screen -->
+  <div id="authScreen" class="full-screen">
+    <div class="auth-card glass">
+      <div class="auth-header">
+        <div class="logo">sb<span>.</span></div>
+        <h2 id="authTitle">Welcome Back</h2>
+        <p id="authSubtitle">Please enter your details to continue</p>
+      </div>
+      <form id="authForm">
+        <div id="regFields" class="hidden">
+          <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" id="name" placeholder="John Doe">
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="name@example.com" required>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn-primary full-width" id="authBtn">Sign In</button>
+      </form>
+      <div class="auth-footer">
+        <p id="toggleAuthText">Don't have an account? <a href="#" id="toggleAuth">Sign Up</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App Layout -->
+  <div id="appShell" class="layout hidden">
+    <!-- Sidebar -->
+    <aside class="sidebar glass">
+      <div class="sidebar-header">
+        <div class="logo">sb<span>.</span></div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-view="dashboard">
+          <span class="icon">🏠</span> Dashboard
+        </a>
+        <a href="#" class="nav-item" data-view="transactions">
+          <span class="icon">💳</span> Transactions
+        </a>
+        <a href="#" class="nav-item" data-view="goals">
+          <span class="icon">🎯</span> Savings Goals
+        </a>
+        <a href="#" class="nav-item" data-view="profile">
+          <span class="icon">👤</span> My Profile
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="logoutBtn" class="btn-ghost full-width">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content-area">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="search-bar glass">
+          <span class="icon">🔍</span>
+          <input type="text" placeholder="Search transactions, accounts...">
+        </div>
+        <div class="user-profile">
+          <div class="notifications">🔔<span class="badge"></span></div>
+          <img id="userAvatar" src="" alt="User" class="avatar">
+        </div>
+      </header>
+
+      <!-- Dashboard View -->
+      <div id="dashboardView" class="view">
+        <div class="view-header">
+          <div>
+            <h1>Dashboard</h1>
+            <p class="subtitle">Welcome back, <span id="userName">User</span>!</p>
+          </div>
+          <button class="btn-primary" id="newTransferBtn">+ New Transfer</button>
+        </div>
+
+        <div class="grid">
+          <!-- Balance Summary Card -->
+          <div class="card glass balance-card col-long">
+            <div class="card-header">
+              <h3>Total Balance</h3>
+              <span class="trend up">↑ 2.4%</span>
+            </div>
+            <div class="balance-display">
+              <span class="currency">₹</span>
+              <span id="totalBalance" class="amount">0.00</span>
+            </div>
+            <div class="mini-chart">
+              <!-- Inline SVG for path -->
+              <svg viewBox="0 0 100 20" class="sparkline">
+                <path d="M0 15 Q 10 5, 20 12 T 40 8 T 60 15 T 80 5 T 100 10" fill="transparent" stroke="var(--accent)" stroke-width="2"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Accounts Section -->
+          <div class="card glass col-short">
+            <h3>My Accounts</h3>
+            <div id="accountsList" class="stack">
+              <!-- Dynamic Content -->
+            </div>
+          </div>
+
+          <!-- Recent Transactions -->
+          <div class="card glass col-2">
+            <div class="card-header">
+              <h3>Recent Transactions</h3>
+              <a href="#" class="view-all">View All</a>
+            </div>
+            <div id="recentTransactions" class="transaction-list">
+              <!-- Dynamic Content -->
+            </div>
+          </div>
+
+          <!-- Goals Card -->
+          <div class="card glass col-1">
+            <h3>Savings Goals</h3>
+            <div id="goalsDisplay">
+              <!-- Dynamic Content -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Other views (hidden by default) -->
+      <div id="transactionsView" class="view hidden">
+        <h1>Transactions History</h1>
+        <div class="card glass">
+           <div class="filters">
+             <button class="btn-chip active">All</button>
+             <button class="btn-chip">Income</button>
+             <button class="btn-chip">Expenses</button>
+           </div>
+           <div id="fullTransactionList" class="transaction-list"></div>
+        </div>
+      </div>
+
+      <div id="goalsView" class="view hidden">
+        <div class="view-header">
+          <h1>My Goals</h1>
+          <button class="btn-primary" id="addGoalBtn">+ Create Goal</button>
+        </div>
+        <div id="fullGoalsList" class="grid-3"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal glass">
+      <div class="modal-header">
+        <h3 id="modalTitle">New Transfer</h3>
+        <button id="closeModal" class="btn-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="transferForm">
+           <div class="input-group">
+             <label>From Account</label>
+             <select id="transferFrom" required></select>
+           </div>
+           <div class="input-group">
+             <label>To (Merchant or Name)</label>
+             <input type="text" id="transferTo" placeholder="E.g. Amazon" required>
+           </div>
+           <div class="input-group">
+             <label>Category</label>
+             <select id="transferCategory">
+               <option>Shopping</option>
+               <option>Food</option>
+               <option>Transport</option>
+               <option>Entertainment</option>
+               <option>Utils</option>
+             </select>
+           </div>
+           <div class="input-group">
+             <label>Amount (₹)</label>
+             <input type="number" id="transferAmount" placeholder="0.00" min="1" required>
+           </div>
+           <button type="submit" class="btn-primary full-width">Pay Now</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
